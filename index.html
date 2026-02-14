@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Vikki! 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1.05); }
+        }
+
+        .heart {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            position: relative;
+            transform: rotate(-45deg);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.6);
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: rotate(-45deg) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: rotate(-45deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 50%;
+            top: 0;
+        }
+
+        .photos-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 200px;
+            height: 200px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: photoFloat 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: rotate(-45deg) scale(1.5);
+        }
+
+        .photo:nth-child(1) { animation-delay: 0s; }
+        .photo:nth-child(2) { animation-delay: 0.5s; }
+        .photo:nth-child(3) { animation-delay: 1s; }
+        .photo:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .photo::before {
+            content: "📷";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        .message {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: textGlow 2s ease-in-out infinite, slideUp 1s ease-out;
+            margin-top: 20px;
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 5px 15px rgba(255, 255, 255, 0.5),
+                             0 0 30px rgba(255, 107, 157, 0.8);
+            }
+            50% {
+                text-shadow: 0 5px 25px rgba(255, 255, 255, 0.8),
+                             0 0 50px rgba(255, 107, 157, 1);
+            }
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkFall 1.5s ease-out infinite;
+        }
+
+        @keyframes fireworkFall {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(600px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 1s ease-in-out infinite;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #ffe6f0;
+            margin-top: 10px;
+            animation: slideUp 1.2s ease-out;
+            animation-delay: 0.3s;
+            animation-fill-mode: backwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-container">
+            <div class="heart">
+                <div class="photos-container">
+                    <div class="photo">
+                        <img src="/127c2e4a-1991-48a0-80d9-45f2b4c36708.jpg" alt="Photo 1" onerror="this.style.display='none'">
+                    </div>
+                    <div class="photo">
+                        <img src="/59658ab4-f74c-43b4-a2c4-d9552e1dc72c.jpg" alt="Photo 2" onerror="this.style.display='none'">
+                    </div>
+                    <div class="photo">
+                        <img src="/63733cc4-ab17-436f-9790-6a50a5244798.jpg" alt="Photo 3" onerror="this.style.display='none'">
+                    </div>
+                    <div class="photo">
+                        <img src="/photo_5224207724629923737_w.jpg" alt="Photo 4" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="message">Happy Valentine's Day</div>
+        <div class="subtitle">Vikki 💕</div>
+    </div>
+
+    <script>
+        // Створення салютів
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            const colors = ['#ff6b9d', '#ffd93d', '#6bcfff', '#ff6bff', '#6bff6b'];
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = -10 + 'px';
+            firework.style.animationDelay = Math.random() * 2 + 's';
+            firework.style.boxShadow = `0 0 20px ${firework.style.background}`;
+            
+            document.body.appendChild(firework);
+            
+            setTimeout(() => {
+                firework.remove();
+            }, 1500);
+        }
+
+        // Створення блискіток
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() + 's';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        // Запуск анімацій
+        setInterval(createFirework, 200);
+        setInterval(createSparkle, 300);
+
+        // Додаткові випадкові серця
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animation = 'fireworkFall 3s ease-out';
+            heart.style.opacity = '0.7';
+            heart.style.zIndex = '5';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        setInterval(createFloatingHeart, 500);
+    </script>
+</body>
+</html>
